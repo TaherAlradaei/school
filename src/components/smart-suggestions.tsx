@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -10,12 +11,14 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSmartSuggestions } from "@/app/actions";
 import { Loader2, Lightbulb } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 const formSchema = z.object({
   userRequirements: z.string().min(20, { message: "Please describe your project in at least 20 characters." }),
 });
 
 export function SmartSuggestions() {
+  const { t } = useLanguage();
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,15 +51,14 @@ export function SmartSuggestions() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
-        <h2 className="font-headline text-4xl md:text-5xl text-primary">Need Inspiration?</h2>
-        <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-          Describe your project, and our AI will suggest relevant examples from our portfolio to help you visualize the possibilities. This smart tool helps match your needs with our expertise.
+        <h2 className="text-section-title font-arabic text-primary-custom">
+            {t('aiSuggestionsTitle')}
+        </h2>
+        <p className="mt-4 text-body-large text-secondary-custom leading-relaxed">
+          {t('aiSuggestionsSubtitle')}
         </p>
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Get AI-Powered Project Suggestions</CardTitle>
-          </CardHeader>
-          <CardContent>
+        <div className="card-enhanced mt-8">
+            <h3 className="text-2xl font-bold font-arabic text-primary-custom mb-6">{t('aiSuggestionsFormTitle')}</h3>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField
@@ -64,29 +66,28 @@ export function SmartSuggestions() {
                   name="userRequirements"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Project Requirements</FormLabel>
+                      <FormLabel className="block text-primary-custom font-semibold mb-2">{t('aiSuggestionsFormLabel')}</FormLabel>
                       <FormControl>
-                        <Textarea rows={5} placeholder="e.g., 'I need to build a modern, two-story family home with an open-concept kitchen and a focus on energy efficiency...'" {...field} />
+                        <Textarea rows={5} placeholder={t('aiSuggestionsFormPlaceholder')} {...field} className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"/>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Getting Suggestions...</> : "Suggest Projects"}
+                <Button type="submit" className="btn-primary w-full" disabled={isLoading}>
+                  {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t('aiSuggestionsLoading')}...</> : t('aiSuggestionsButton')}
                 </Button>
               </form>
             </Form>
-          </CardContent>
-        </Card>
+        </div>
       </div>
       <div>
-        <h3 className="font-headline text-2xl text-primary mb-4">Suggested Projects</h3>
-        <div className="p-6 bg-secondary rounded-lg min-h-[300px] flex items-center justify-center">
+        <h3 className="text-2xl font-bold font-arabic text-primary-custom mb-4">{t('aiSuggestionsResultsTitle')}</h3>
+        <div className="p-6 bg-white rounded-lg min-h-[300px] flex items-center justify-center shadow-soft">
           {isLoading ? (
-            <div className="text-center text-muted-foreground">
-              <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
-              <p>Analyzing your requirements...</p>
+            <div className="text-center text-secondary-custom">
+              <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2 text-primary-custom" />
+              <p>{t('aiSuggestionsAnalyzing')}</p>
             </div>
           ) : error ? (
             <p className="text-destructive">{error}</p>
@@ -94,16 +95,18 @@ export function SmartSuggestions() {
             <ul className="space-y-4">
               {suggestions.map((suggestion, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <Lightbulb className="h-5 w-5 text-primary mt-1 shrink-0" />
-                  <span>{suggestion}</span>
+                  <Lightbulb className="h-5 w-5 text-primary-custom mt-1 shrink-0" />
+                  <span className="text-secondary-custom">{suggestion}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-muted-foreground text-center">Your suggested projects will appear here.</p>
+            <p className="text-secondary-custom text-center">{t('aiSuggestionsPlaceholder')}</p>
           )}
         </div>
       </div>
     </div>
   );
 }
+
+    

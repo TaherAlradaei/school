@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from 'next/image';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
@@ -5,312 +8,312 @@ import { SmartSuggestions } from '@/components/smart-suggestions';
 import { ContactForm } from '@/components/contact-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Building2, Wrench, PaintRoller, HardHat, Lightbulb, ClipboardCheck, MapPin, Phone, Mail } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
+import { Building, Hammer, Palette, ShieldCheck, Lightbulb, ClipboardList, MapPin, Phone, Mail } from 'lucide-react';
 
 const services = [
   {
-    icon: <Building2 className="h-10 w-10" />,
-    title: 'General Contracting',
-    description: 'Comprehensive management of your construction project from start to finish.',
+    icon: <Building className="h-10 w-10 text-white" />,
+    key: 'service1',
+    tags: ['مباني سكنية', 'مباني تجارية', 'منشآت صناعية']
   },
   {
-    icon: <HardHat className="h-10 w-10" />,
-    title: 'Construction Management',
-    description: 'Expert oversight ensuring your project is completed on time and within budget.',
+    icon: <Palette className="h-10 w-10 text-white" />,
+    key: 'service2',
+    tags: ['تشطيبات داخلية', 'أعمال كهرباء', 'أعمال سباكة']
   },
   {
-    icon: <PaintRoller className="h-10 w-10" />,
-    title: 'Design-Build',
-    description: 'A streamlined process that combines design and construction into a single contract.',
+    icon: <ShieldCheck className="h-10 w-10 text-white" />,
+    key: 'service3',
+    tags: ['ضمان شامل', 'تسليم في الموعد', 'متابعة مستمرة']
   },
   {
-    icon: <Wrench className="h-10 w-10" />,
-    title: 'Renovations',
-    description: 'Transforming existing spaces to meet new needs with quality craftsmanship.',
+    icon: <Lightbulb className="h-10 w-10 text-white" />,
+    key: 'service4',
+    tags: ['تصميم معماري', 'استشارات هندسية', 'دراسات جدوى']
   },
   {
-    icon: <Lightbulb className="h-10 w-10" />,
-    title: 'Pre-construction Consulting',
-    description: 'Strategic planning and analysis to set your project up for success.',
+    icon: <Hammer className="h-10 w-10 text-white" />,
+    key: 'service5',
+    tags: ['صيانة دورية', 'تطوير وتحديث', 'إعادة تأهيل']
   },
   {
-    icon: <ClipboardCheck className="h-10 w-10" />,
-    title: 'Quality Assurance',
-    description: 'Rigorous checks and standards to ensure the highest quality of work.',
+    icon: <ClipboardList className="h-10 w-10 text-white" />,
+    key: 'service6',
+    tags: ['تخطيط دقيق', 'متابعة مستمرة', 'إدارة الميزانية']
   },
 ];
 
 const projects = [
   {
-    image: 'https://placehold.co/600x400',
-    hint: 'modern office',
-    title: 'Downtown Corporate Center',
-    description: 'A 20-story modern office building featuring sustainable materials and a state-of-the-art HVAC system.',
+    image: 'https://placehold.co/800x600/10b981/ffffff?text=Educational+Project',
+    hint: 'educational facility',
+    key: 'project1',
   },
   {
-    image: 'https://placehold.co/600x400',
-    hint: 'luxury home',
-    title: 'Lakeside Luxury Villas',
-    description: 'An exclusive community of 15 luxury villas with custom designs and smart home technology.',
+    image: 'https://placehold.co/800x600/1e40af/ffffff?text=Sports+Facility+Project',
+    hint: 'sports facility',
+    key: 'project2',
   },
-  {
-    image: 'https://placehold.co/600x400',
-    hint: 'community center',
-    title: 'Maplewood Community Hub',
-    description: 'A multi-purpose community center including a library, gym, and event spaces.',
-  },
-  {
-    image: 'https://placehold.co/600x400',
-    hint: 'industrial warehouse',
-    title: 'Northgate Logistics Park',
-    description: 'A 500,000 sq. ft. industrial warehouse and distribution center.',
+    {
+    image: 'https://placehold.co/800x600/4c4c4c/ffffff?text=Residential+Projects',
+    hint: 'residential building',
+    key: 'project3',
   },
 ];
-
-const testimonials = [
-  {
-    avatar: 'https://placehold.co/100x100',
-    hint: 'man portrait',
-    name: 'Johnathan Deo',
-    title: 'CEO, Innovate Inc.',
-    quote: "ConstructAI's attention to detail and commitment to quality were outstanding. They delivered our new headquarters on time and exceeded our expectations at every turn.",
-  },
-  {
-    avatar: 'https://placehold.co/100x100',
-    hint: 'woman portrait',
-    name: 'Sarah P.',
-    title: 'Homeowner',
-    quote: 'The renovation process was smooth and stress-free thanks to the professional team at ConstructAI. Our home was transformed beautifully, and we couldn’t be happier with the result.',
-  },
-  {
-    avatar: 'https://placehold.co/100x100',
-    hint: 'person portrait',
-    name: 'Michael Chen',
-    title: 'Property Developer',
-    quote: "We've partnered with ConstructAI on multiple projects. Their expertise in construction management is unparalleled, making them our go-to contractor for large-scale developments.",
-  },
-];
-
-const blogPosts = [
-  {
-    image: 'https://placehold.co/600x400',
-    hint: 'sustainable building',
-    title: 'The Future of Sustainable Construction',
-    excerpt: 'Exploring the latest trends and materials in green building that are shaping the future of the industry.',
-  },
-  {
-    image: 'https://placehold.co/600x400',
-    hint: 'construction technology',
-    title: 'How Technology is Revolutionizing the Job Site',
-    excerpt: 'From drones to AI-powered project management, technology is making construction safer and more efficient.',
-  },
-  {
-    image: 'https://placehold.co/600x400',
-    hint: 'interior design',
-    title: 'Design-Build: A Guide to the Streamlined Process',
-    excerpt: 'Learn how the design-build approach can save you time and money on your next construction project.',
-  },
-];
-
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-gray-50 bg-pattern">
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[80vh] min-h-[500px] w-full">
-          <Image
-            src="https://placehold.co/1920x1080"
-            alt="Construction site background"
-            layout="fill"
-            objectFit="cover"
-            className="z-0"
-            data-ai-hint="construction site"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20 z-10" />
-          <div className="relative z-20 flex h-full flex-col items-center justify-center text-center text-white p-4">
-            <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl drop-shadow-md animate-fade-in-up">
-              Building Tomorrow's Landmarks
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg md:text-xl text-gray-200 animate-fade-in-up animation-delay-300">
-              With a foundation of integrity and a commitment to excellence, ConstructAI delivers superior contracting services for projects of every scale.
-            </p>
-            <Button size="lg" className="mt-8 animate-fade-in-up animation-delay-600" asChild>
-              <a href="#contact">Get a Free Quote</a>
-            </Button>
-          </div>
+        <section className="relative bg-cover bg-center min-h-[80vh] flex items-center justify-center text-white overflow-hidden" style={{backgroundImage: "linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.6)), url('https://placehold.co/1920x1080/1e40af/ffffff?text=Construction+Hero')"}}>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-blue-800/60 to-blue-700/70"></div>
+            <div className="z-10 text-center px-6 max-w-5xl animate-slide-up">
+                <h1 className="text-hero font-arabic mb-6 text-white drop-shadow-lg">
+                    {t('heroTitle')}
+                </h1>
+                <p className="text-body-large max-w-3xl mx-auto mb-10 text-gray-100 leading-relaxed">
+                    {t('heroText')}
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#contact" className="btn-primary hover-glow">
+                        {t('heroButton')}
+                    </a>
+                    <a href="#projects" className="btn-secondary text-white border-white hover:bg-white hover:text-blue-900">
+                        {t('heroButtonSecondary')}
+                    </a>
+                </div>
+            </div>
+            
+            <div className="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse"></div>
+            <div className="absolute bottom-32 right-16 w-16 h-16 bg-yellow-400/20 rounded-full animate-pulse delay-1000"></div>
+            <div className="absolute top-1/2 left-1/4 w-12 h-12 bg-green-400/15 rounded-full animate-pulse delay-500"></div>
+        </section>
+
+        {/* About Us Section */}
+        <section id="about" className="py-20 bg-white">
+            <div className="container mx-auto px-6 md:flex items-center gap-16">
+                <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
+                    <div className="relative">
+                        <Image src="https://placehold.co/800x600/1e40af/ffffff?text=About+Us" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="company team meeting"/>
+                        <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-white p-6 rounded-2xl shadow-large">
+                            <div className="text-3xl font-bold">13+</div>
+                            <div className="text-sm">{t('yearsExperience')}</div>
+                        </div>
+                    </div>
+                </div>
+                <div className="md:w-1/2 animate-slide-up">
+                    <div className="mb-4">
+                        <span className="text-secondary-custom font-semibold text-lg">{t('aboutUsTag')}</span>
+                    </div>
+                    <h2 className="text-section-title font-arabic text-primary-custom mb-6">
+                        {t('aboutTitle')}
+                    </h2>
+                    <p className="text-body-large text-secondary-custom mb-6 leading-relaxed">
+                        {t('aboutParagraph1')}
+                    </p>
+                    <p className="text-body text-secondary-custom mb-8 leading-relaxed">
+                        {t('aboutParagraph2')}
+                    </p>
+                    
+                    <div className="grid grid-cols-3 gap-6 mb-8">
+                        <div className="text-center">
+                            <div className="text-2xl font-bold text-primary-custom">200+</div>
+                            <div className="text-sm text-secondary-custom">{t('completedProjects')}</div>
+                        </div>
+                        <div className="text-center">
+                            <div className="text-2xl font-bold text-primary-custom">150+</div>
+                            <div className="text-sm text-secondary-custom">{t('satisfiedClients')}</div>
+                        </div>
+                        <div className="text-center">
+                            <div className="text-2xl font-bold text-primary-custom">50+</div>
+                            <div className="text-sm text-secondary-custom">{t('expertSpecialists')}</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#services" className="btn-secondary">
+                        {t('aboutLink')}
+                    </a>
+                </div>
+            </div>
         </section>
 
         {/* Services Section */}
-        <section id="services" className="py-20 lg:py-32">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-4xl md:text-5xl text-primary">Our Services</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                We offer a comprehensive range of services to meet the diverse needs of our clients.
-              </p>
+        <section id="services" className="py-20 bg-gray-50 bg-pattern">
+            <div className="container mx-auto px-6 text-center">
+                <div className="mb-4 animate-fade-in">
+                    <span className="text-secondary-custom font-semibold text-lg">{t('whatWeOffer')}</span>
+                </div>
+                <h2 className="text-section-title font-arabic text-primary-custom mb-6 animate-slide-up">
+                    {t('servicesTitle')}
+                </h2>
+                <p className="text-body-large text-secondary-custom max-w-3xl mx-auto mb-16 leading-relaxed animate-slide-up">
+                    {t('servicesSubtitle')}
+                </p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {services.map((service, index) => (
+                        <div key={service.key} className="card-enhanced hover-lift animate-scale-in group" style={{animationDelay: `${index * 0.2}s`}}>
+                            <div className="flex justify-center mb-6">
+                                <div className={`w-20 h-20 ${index % 3 === 0 ? 'bg-gradient-primary' : index % 3 === 1 ? 'bg-gradient-secondary' : 'bg-gradient-tertiary'} rounded-2xl flex items-center justify-center group-hover:shadow-glow transition-all duration-300`}>
+                                    {service.icon}
+                                </div>
+                            </div>
+                            <h3 className="text-card-title font-arabic text-primary-custom mb-4 group-hover:text-blue-700 transition-colors">
+                                {t(`${service.key}Title`)}
+                            </h3>
+                            <p className="text-body text-secondary-custom leading-relaxed mb-6">
+                                {t(`${service.key}Text`)}
+                            </p>
+                            <div className="flex flex-wrap gap-2 justify-center">
+                                {service.tags.map(tag => <span key={tag} className="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">{tag}</span>)}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {services.map((service, index) => (
-                <Card key={index} className="text-center p-6 transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
-                  <CardHeader className="items-center">
-                    <div className="p-4 bg-primary/10 text-primary rounded-full mb-4">
-                      {service.icon}
-                    </div>
-                    <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{service.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* Projects Section */}
-        <section id="projects" className="py-20 lg:py-32 bg-secondary">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-4xl md:text-5xl text-primary">Featured Projects</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                A showcase of our craftsmanship, dedication, and diverse capabilities.
-              </p>
+        <section id="projects" className="py-20 bg-white">
+            <div className="container mx-auto px-6 text-center">
+                <div className="mb-4 animate-fade-in">
+                    <span className="text-secondary-custom font-semibold text-lg">{t('ourFeaturedWork')}</span>
+                </div>
+                <h2 className="text-section-title font-arabic text-primary-custom mb-6 animate-slide-up">
+                    {t('projectsTitle')}
+                </h2>
+                <p className="text-body-large text-secondary-custom max-w-3xl mx-auto mb-16 leading-relaxed animate-slide-up">
+                    {t('projectsSubtitle')}
+                </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div className="container mx-auto px-6 space-y-16">
               {projects.map((project, index) => (
-                <Card key={index} className="overflow-hidden group">
-                  <div className="relative h-64">
-                    <Image src={project.image} alt={project.title} layout="fill" objectFit="cover" data-ai-hint={project.hint} className="transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-headline text-2xl text-primary">{project.title}</h3>
-                    <p className="mt-2 text-muted-foreground">{project.description}</p>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials Section */}
-        <section id="testimonials" className="py-20 lg:py-32">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-4xl md:text-5xl text-primary">What Our Clients Say</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Building strong relationships is as important as building great structures.
-              </p>
-            </div>
-            <Carousel opts={{ loop: true }} className="max-w-4xl mx-auto">
-              <CarouselContent>
-                {testimonials.map((testimonial, index) => (
-                  <CarouselItem key={index}>
-                    <div className="p-2">
-                      <Card className="p-8 text-center">
-                        <blockquote className="text-xl italic text-foreground mb-6">
-                          “{testimonial.quote}”
-                        </blockquote>
-                        <div className="flex items-center justify-center">
-                          <Avatar>
-                            <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
-                            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                          </Avatar>
-                          <div className="ml-4 text-left">
-                            <p className="font-bold text-lg">{testimonial.name}</p>
-                            <p className="text-muted-foreground">{testimonial.title}</p>
-                          </div>
+                <div key={project.key} className="md:flex items-center gap-12 animate-slide-up">
+                    <div className={`md:w-1/2 mb-8 md:mb-0 ${index % 2 !== 0 ? 'order-last' : ''}`}>
+                        <div className="relative group">
+                            <Image src={project.image} alt={t(`${project.key}Title`)} width={800} height={600} data-ai-hint={project.hint} className="w-full h-96 object-cover rounded-2xl shadow-large hover-lift transition-all duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div className="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div className="text-sm font-medium">{t(`${project.key}Category`)}</div>
+                                <div className="text-xs text-gray-200">{t(`${project.key}Date`)}</div>
+                            </div>
                         </div>
-                      </Card>
                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          </div>
-        </section>
-
-        {/* Blog Section */}
-        <section id="blog" className="py-20 lg:py-32 bg-secondary">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-4xl md:text-5xl text-primary">Industry Insights</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Stay updated with the latest news and trends from our team of experts.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.map((post, index) => (
-                <Card key={index} className="group overflow-hidden">
-                  <div className="relative h-56">
-                    <Image src={post.image} alt={post.title} layout="fill" objectFit="cover" data-ai-hint={post.hint} className="transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="font-headline text-xl h-16">{post.title}</h3>
-                    <p className="mt-2 text-muted-foreground h-24 overflow-hidden">{post.excerpt}</p>
-                    <Button variant="link" className="p-0 mt-4">Read More &rarr;</Button>
-                  </CardContent>
-                </Card>
+                    <div className="md:w-1/2 text-right-ltr">
+                        <div className="mb-4">
+                            <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">{t(`${project.key}Category`)}</span>
+                            <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full ml-3">{t(`${project.key}Date`)}</span>
+                        </div>
+                        <h3 className="text-3xl font-bold font-arabic text-primary-custom mb-4">{t(`${project.key}Title`)}</h3>
+                        <p className="text-body-large text-secondary-custom mb-6 leading-relaxed" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
+                        <a href="#contact" className="btn-secondary">{t('freeConsultation')}</a>
+                    </div>
+                </div>
               ))}
             </div>
-          </div>
+
+            <div className="container mx-auto px-6 mt-20">
+                <div className="bg-gradient-primary rounded-3xl p-12 text-white text-center">
+                    <h3 className="text-3xl font-bold font-arabic mb-8">{t('achievementsTitle')}</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div className="animate-scale-in">
+                            <div className="text-4xl font-bold mb-2">200+</div>
+                            <div className="text-lg opacity-90">{t('completedProjects')}</div>
+                        </div>
+                        <div className="animate-scale-in" style={{animationDelay: '0.2s'}}>
+                            <div className="text-4xl font-bold mb-2">150+</div>
+                            <div className="text-lg opacity-90">{t('satisfiedClients')}</div>
+                        </div>
+                        <div className="animate-scale-in" style={{animationDelay: '0.4s'}}>
+                            <div className="text-4xl font-bold mb-2">13+</div>
+                            <div className="text-lg opacity-90">{t('yearsExperience')}</div>
+                        </div>
+                        <div className="animate-scale-in" style={{animationDelay: '0.6s'}}>
+                            <div className="text-4xl font-bold mb-2">50+</div>
+                            <div className="text-lg opacity-90">{t('expertSpecialists')}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         {/* Smart Project Suggestions Section */}
-        <section id="ai-suggestions" className="py-20 lg:py-32">
+        <section id="ai-suggestions" className="py-20 lg:py-32 bg-gray-50 bg-pattern">
           <div className="container mx-auto px-4">
             <SmartSuggestions />
           </div>
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-20 lg:py-32 bg-secondary">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-4xl md:text-5xl text-primary">Get in Touch</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Ready to start your next project? We're here to help.
-              </p>
+        <section id="contact" className="py-20 bg-white">
+          <div className="container mx-auto px-6 md:flex items-center gap-16">
+            <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
+                <div className="mb-4">
+                    <span className="text-secondary-custom font-semibold text-lg">{t('contactUsTag')}</span>
+                </div>
+                <h2 className="text-section-title font-arabic text-primary-custom mb-6">
+                    {t('contactTitle')}
+                </h2>
+                <p className="text-body-large text-secondary-custom mb-8 leading-relaxed">
+                   {t('contactSubtitle')}
+                </p>
+                
+                <div className="space-y-6">
+                    <div className="flex items-center p-4 bg-white rounded-xl shadow-soft hover-lift">
+                        <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mr-4 shrink-0">
+                            <MapPin className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                            <div className="font-semibold text-primary-custom">{t('addressTitle')}</div>
+                            <span className="text-secondary-custom">{t('address')}</span>
+                        </div>
+                    </div>
+                    
+                    <div className="flex items-center p-4 bg-white rounded-xl shadow-soft hover-lift">
+                        <div className="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center mr-4 shrink-0">
+                            <Phone className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                            <div className="font-semibold text-primary-custom">{t('phoneTitle')}</div>
+                            <span className="text-secondary-custom" dangerouslySetInnerHTML={{ __html: t('phone')}}></span>
+                        </div>
+                    </div>
+                    
+                    <div className="flex items-center p-4 bg-white rounded-xl shadow-soft hover-lift">
+                        <div className="w-12 h-12 bg-gradient-tertiary rounded-xl flex items-center justify-center mr-4 shrink-0">
+                           <Mail className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                            <div className="font-semibold text-primary-custom">{t('emailTitle')}</div>
+                            <span className="text-secondary-custom">{t('email')}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-8 p-6 bg-white rounded-xl shadow-soft">
+                    <h4 className="font-semibold text-primary-custom mb-4">{t('workingHoursTitle')}</h4>
+                    <div className="space-y-2 text-secondary-custom">
+                        <div className="flex justify-between">
+                            <span>{t('weekdays')}</span>
+                            <span>{t('weekdayHours')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span>{t('friday')}</span>
+                            <span>{t('fridayHours')}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <div className="space-y-8">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 text-primary p-3 rounded-full"><MapPin /></div>
-                  <div>
-                    <h3 className="font-headline text-xl">Our Office</h3>
-                    <p className="text-muted-foreground">123 Construction Ave, Buildtown, ST 12345</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 text-primary p-3 rounded-full"><Phone /></div>
-                  <div>
-                    <h3 className="font-headline text-xl">Phone</h3>
-                    <p className="text-muted-foreground">(123) 456-7890</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 text-primary p-3 rounded-full"><Mail /></div>
-                  <div>
-                    <h3 className="font-headline text-xl">Email</h3>
-                    <p className="text-muted-foreground">contact@constructai.com</p>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Send us a Message</CardTitle>
-                    <CardDescription>Fill out the form and we'll get back to you shortly.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ContactForm />
-                  </CardContent>
-                </Card>
+            
+            <div className="md:w-1/2 animate-slide-up">
+              <div className="card-enhanced hover-glow">
+                <ContactForm />
               </div>
             </div>
           </div>
@@ -320,3 +323,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
