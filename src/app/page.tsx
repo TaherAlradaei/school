@@ -98,7 +98,7 @@ export default function Home() {
             <div className="container mx-auto px-6 md:flex items-center gap-16">
                 <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
                     <div className="relative">
-                        <Image src="https://images.unsplash.com/photo-1639380366818-6053eb8f174c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWFsbCUyMGJ1aWxkaW5nJTIwdW5kZXIlMjBjb25zdHJ1Y3Rpb25zJTIwfGVufDB8fHx8MTc1NTkxMzU3Mnww&ixlib=rb-4.1.0&q=80&w=1080" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="company team meeting"/>
+                        <Image src="https://images.unsplash.com/photo-1639380366818-6053eb8f174c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWFsbCUyMGJ1aWxkaW5nJTIwdW5kZXIlMjBjb25zdHJ1Y3Rpb25zJTIwfGVufDB8fHx8MTc1NTkxMzU3Mnww&ixlib=rb-4.1.0&q=80&w=1080" alt={t('aboutTitle')} width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
                         <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-white p-6 rounded-2xl shadow-large">
                             <div className="text-3xl font-bold">13+</div>
                             <div className="text-sm">{t('yearsExperience')}</div>
@@ -204,7 +204,7 @@ export default function Home() {
                             </div>
                         </div>
                     </div>
-                    <div className={`md:w-1/2 ${currentLang === 'ar' ? 'text-right' : 'text-left'}`}>
+                    <div className={`md:w-1/2 ${currentLang === 'ar' ? 'md:text-right-ltr' : 'md:text-left-ltr'}`}>
                         <div className="mb-4">
                             <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">{t(`${project.key}Category`)}</span>
                             <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full mx-3">{t(`${project.key}Date`)}</span>
@@ -273,7 +273,7 @@ export default function Home() {
                         </div>
                         <div>
                             <div className="font-semibold text-primary-custom">{t('phoneTitle')}</div>
-                            <span className="text-secondary-custom ltr-text" dangerouslySetInnerHTML={{ __html: t('phone')}}></span>
+                            <span className="text-secondary-custom" dangerouslySetInnerHTML={{ __html: t('phone')}}></span>
                         </div>
                     </div>
                     
