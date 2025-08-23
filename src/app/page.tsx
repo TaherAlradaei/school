@@ -194,7 +194,7 @@ export default function Home() {
             <div className="container mx-auto px-6 space-y-16">
               {projects.map((project, index) => (
                 <div key={project.key} className="md:flex items-center gap-12 animate-slide-up">
-                    <div className={`md:w-1/2 mb-8 md:mb-0 ${index % 2 !== 0 ? 'order-last' : ''}`}>
+                    <div className={`md:w-1/2 mb-8 md:mb-0 ${index % 2 !== 0 ? 'md:order-last' : ''}`}>
                         <div className="relative group">
                             <Image src={project.image} alt={t(`${project.key}Title`)} width={800} height={600} data-ai-hint={project.hint} className="w-full h-96 object-cover rounded-2xl shadow-large hover-lift transition-all duration-500" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -204,10 +204,10 @@ export default function Home() {
                             </div>
                         </div>
                     </div>
-                    <div className="md:w-1/2 text-right-ltr">
+                    <div className="md:w-1/2 text-right">
                         <div className="mb-4">
                             <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">{t(`${project.key}Category`)}</span>
-                            <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full ml-3">{t(`${project.key}Date`)}</span>
+                            <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full mx-3">{t(`${project.key}Date`)}</span>
                         </div>
                         <h3 className="text-3xl font-bold font-arabic text-primary-custom mb-4">{t(`${project.key}Title`)}</h3>
                         <p className="text-body-large text-secondary-custom mb-6 leading-relaxed" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
