@@ -45,18 +45,18 @@ const services = [
 
 const projects = [
   {
-    image: 'https://placehold.co/800x600/10b981/ffffff?text=Educational+Project',
-    hint: 'educational facility',
+    image: 'https://images.unsplash.com/photo-1571973942735-2a1a79537949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBzY2hvb2wlMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTMxMjB8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'modern school building',
     key: 'project1',
   },
   {
-    image: 'https://placehold.co/800x600/1e40af/ffffff?text=Sports+Facility+Project',
-    hint: 'sports facility',
+    image: 'https://images.unsplash.com/photo-1542288226-339a739b6999?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb2NjZXIlMjBzdGFkaXVtfGVufDB8fHx8MTc1NTkxMzE5OXww&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'soccer stadium',
     key: 'project2',
   },
     {
-    image: 'https://placehold.co/800x600/4c4c4c/ffffff?text=Residential+Projects',
-    hint: 'residential building',
+    image: 'https://images.unsplash.com/photo-1586999491689-0aa4f73313d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBhcGFydG1lbnQlMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTMyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'modern apartment building',
     key: 'project3',
   },
 ];
@@ -69,7 +69,7 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative bg-cover bg-center min-h-[80vh] flex items-center justify-center text-white overflow-hidden" style={{backgroundImage: "linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.6)), url('https://placehold.co/1920x1080/1e40af/ffffff?text=Construction+Hero')"}}>
+        <section className="relative bg-cover bg-center min-h-[80vh] flex items-center justify-center text-white overflow-hidden" style={{backgroundImage: "linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.6)), url('https://images.unsplash.com/photo-1554462523-a5d5a6b0143a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb25zdHJ1Y3Rpb24lMjBzaXRlfGVufDB8fHx8MTc1NTkxMzQ5MXww&ixlib=rb-4.1.0&q=80&w=1080')"}} data-ai-hint="construction site">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-blue-800/60 to-blue-700/70"></div>
             <div className="z-10 text-center px-6 max-w-5xl animate-slide-up">
                 <h1 className="text-hero font-arabic mb-6 text-white drop-shadow-lg">
@@ -98,7 +98,7 @@ export default function Home() {
             <div className="container mx-auto px-6 md:flex items-center gap-16">
                 <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
                     <div className="relative">
-                        <Image src="https://images.unsplash.com/photo-1709052702774-6c534fc62fae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8YSUyMHNtYWxsJTIwYnVpbGRpbmclMjB1bmRlciUyMGNvbnN0cnVjdGlvbnxlbnwwfHx8fDE3NTU5MTE3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
+                        <Image src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb21wYW55JTIwdGVhbSUyMG1lZXRpbmd8ZW58MHx8fHwxNzU1OTEzNjE1fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="company team meeting"/>
                         <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-white p-6 rounded-2xl shadow-large">
                             <div className="text-3xl font-bold">13+</div>
                             <div className="text-sm">{t('yearsExperience')}</div>
@@ -210,7 +210,7 @@ export default function Home() {
                             <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full mx-3">{t(`${project.key}Date`)}</span>
                         </div>
                         <h3 className="text-3xl font-bold font-arabic text-primary-custom mb-4">{t(`${project.key}Title`)}</h3>
-                        <p className="text-body-large text-secondary-custom mb-6 leading-relaxed" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
+                        <p className="text-body-large text-secondary-custom mb-6 leading-relaxed text-right-ltr" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
                         <a href="#contact" className="btn-secondary">{t('freeConsultation')}</a>
                     </div>
                 </div>
