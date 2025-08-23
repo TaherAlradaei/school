@@ -34,7 +34,7 @@ export function Header() {
         <div className="container mx-auto px-6 py-5 flex items-center justify-between relative">
             <Link href="/" className="logo-and-name text-primary-custom hover:text-blue-700 transition-colors">
               <Image 
-                src="https://storage.googleapis.com/stabl-media/logos/alradaei-logo.png" 
+                src="https://storage.googleapis.com/stabl-media/logos/1_w384.png" 
                 alt="Al-Radaei Logo" 
                 width={40}
                 height={40}
@@ -69,7 +69,7 @@ export function Header() {
                     <div className="flex flex-col gap-6 p-6">
                       <Link href="/" className="logo-and-name text-primary-custom">
                         <Image 
-                          src="https://storage.googleapis.com/stabl-media/logos/alradaei-logo.png" 
+                          src="https://storage.googleapis.com/stabl-media/logos/1_w384.png" 
                           alt="Al-Radaei Logo" 
                           width={40}
                           height={40}
@@ -95,5 +95,3 @@ export function Header() {
     </header>
   );
 }
-
-    
