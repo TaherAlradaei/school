@@ -99,7 +99,7 @@ export default function Home() {
             <div className="container mx-auto px-6 md:flex items-center gap-16">
                 <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
                     <div className="relative">
-                        <Image src="https://images.unsplash.com/photo-1636367393690-1f07c7413851?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidWlsZGluZyUyMHVuZGVyJTIwY29uc3RydWN0aW9ucyUyMHxlbnwwfHx8fDE3NTU5MTE1MjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
+                        <Image src="https://images.unsplash.com/photo-1709052702774-6c534fc62fae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8YSUyMHNtYWxsJTIwYnVpbGRpbmclMjB1bmRlciUyMGNvbnN0cnVjdGlvbnxlbnwwfHx8fDE3NTU5MTE3NjN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="About Us" width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
                         <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-white p-6 rounded-2xl shadow-large">
                             <div className="text-3xl font-bold">13+</div>
                             <div className="text-sm">{t('yearsExperience')}</div>
