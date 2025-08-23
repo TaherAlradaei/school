@@ -62,7 +62,7 @@ const projects = [
 ];
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, currentLang } = useLanguage();
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 bg-pattern">
@@ -204,13 +204,13 @@ export default function Home() {
                             </div>
                         </div>
                     </div>
-                    <div className="md:w-1/2 text-right">
+                    <div className={`md:w-1/2 ${currentLang === 'ar' ? 'text-right' : 'text-left'}`}>
                         <div className="mb-4">
                             <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">{t(`${project.key}Category`)}</span>
                             <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full mx-3">{t(`${project.key}Date`)}</span>
                         </div>
                         <h3 className="text-3xl font-bold font-arabic text-primary-custom mb-4">{t(`${project.key}Title`)}</h3>
-                        <p className="text-body-large text-secondary-custom mb-6 leading-relaxed text-right-ltr" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
+                        <p className="text-body-large text-secondary-custom mb-6 leading-relaxed" dangerouslySetInnerHTML={{ __html: t(`${project.key}Text`) }}></p>
                         <a href="#contact" className="btn-secondary">{t('freeConsultation')}</a>
                     </div>
                 </div>
@@ -273,7 +273,7 @@ export default function Home() {
                         </div>
                         <div>
                             <div className="font-semibold text-primary-custom">{t('phoneTitle')}</div>
-                            <span className="text-secondary-custom" dangerouslySetInnerHTML={{ __html: t('phone')}}></span>
+                            <span className="text-secondary-custom ltr-text" dangerouslySetInnerHTML={{ __html: t('phone')}}></span>
                         </div>
                     </div>
                     

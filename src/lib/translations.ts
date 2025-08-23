@@ -68,7 +68,7 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "العنوان",
         address: "صنعاء، السبعين، حدة، خلف مصنع الصابون",
         phoneTitle: "أرقام الهاتف",
-        phone: "تلفون: 414157 | <span class='ltr-text'>موبايل: +967 773 394 454</span>",
+        phone: "تلفون: 414157 | موبايل: +967 773 394 454",
         emailTitle: "البريد الإلكتروني",
         email: "taher.alradaei@gmail.com",
         workingHoursTitle: "ساعات العمل",
@@ -181,7 +181,7 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "Address",
         address: "Sana'a, Al-Sabeen, Hadda, Behind the Soap Factory",
         phoneTitle: "Phone Numbers",
-        phone: "Phone: 414157 | <span class='ltr-text'>Mobile: +967 773 394 454</span>",
+        phone: "Phone: 414157 | Mobile: +967 773 394 454",
         emailTitle: "Email Address",
         email: "taher.alradaei@gmail.com",
         workingHoursTitle: "Working Hours",
@@ -229,5 +229,3 @@ const translations: Record<string, Record<string, string>> = {
 };
 
 export default translations;
-
-    
