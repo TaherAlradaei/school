@@ -98,6 +98,8 @@
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.01em;
+      margin-bottom: 1.5rem; /* Added margin for spacing */
+      padding-top: 1.5rem; /* Added padding for spacing */
   }
 
   .text-card-title {
@@ -270,12 +272,20 @@
     text-align: left;
   }
 
-  .md\\:text-left-ltr {
-      text-align: left;
+  .md\\:text-left {
+    text-align: left;
   }
-  html[dir="rtl"] .md\\:text-left-ltr {
+  html[dir="rtl"] .md\\:text-left {
     text-align: right;
   }
+  
+  .md\\:text-right {
+    text-align: right;
+  }
+  html[dir="rtl"] .md\\:text-right {
+      text-align: right;
+  }
+
 
   .ltr-text {
     direction: ltr;
@@ -330,5 +340,3 @@
       border-color: var(--primary-color);
   }
 }
-
-    

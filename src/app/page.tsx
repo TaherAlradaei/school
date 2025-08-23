@@ -204,7 +204,7 @@ export default function Home() {
                             </div>
                         </div>
                     </div>
-                    <div className={`md:w-1/2 ${currentLang === 'ar' ? 'md:text-right-ltr' : 'md:text-left-ltr'}`}>
+                    <div className={`md:w-1/2 ${currentLang === 'ar' ? 'md:text-right' : 'md:text-left'}`}>
                         <div className="mb-4">
                             <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">{t(`${project.key}Category`)}</span>
                             <span className="inline-block bg-gray-200 text-gray-800 text-sm font-medium px-4 py-2 rounded-full mx-3">{t(`${project.key}Date`)}</span>
