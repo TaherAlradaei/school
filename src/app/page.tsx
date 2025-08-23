@@ -4,7 +4,6 @@
 import Image from 'next/image';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import { SmartSuggestions } from '@/components/smart-suggestions';
 import { ContactForm } from '@/components/contact-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -241,13 +240,6 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-        </section>
-
-        {/* Smart Project Suggestions Section */}
-        <section id="ai-suggestions" className="py-20 lg:py-32 bg-gray-50 bg-pattern">
-          <div className="container mx-auto px-4">
-            <SmartSuggestions />
-          </div>
         </section>
 
         {/* Contact Section */}
