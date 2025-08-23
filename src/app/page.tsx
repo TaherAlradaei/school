@@ -45,18 +45,18 @@ const services = [
 
 const projects = [
   {
-    image: 'https://images.unsplash.com/photo-1571973942735-2a1a79537949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBzY2hvb2wlMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTMxMjB8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    hint: 'modern school building',
+    image: 'https://images.unsplash.com/photo-1593902796249-1665e6085a62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlZHVjYXRpb24lMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTYyMjV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'educational building',
     key: 'project1',
   },
   {
-    image: 'https://images.unsplash.com/photo-1542288226-339a739b6999?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb2NjZXIlMjBzdGFkaXVtfGVufDB8fHx8MTc1NTkxMzE5OXww&ixlib=rb-4.1.0&q=80&w=1080',
-    hint: 'soccer stadium',
+    image: 'https://images.unsplash.com/photo-1517034311403-f303a7d55f41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb3J0cyUyMGZpZWxkfGVufDB8fHx8MTc1NTkxNjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'sports field',
     key: 'project2',
   },
-    {
-    image: 'https://images.unsplash.com/photo-1586999491689-0aa4f73313d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBhcGFydG1lbnQlMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTMyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    hint: 'modern apartment building',
+  {
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWxsYSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc1NTkxNjMyNnww&ixlib=rb-4.1.0&q=80&w=1080',
+    hint: 'villa building',
     key: 'project3',
   },
 ];
