@@ -37,13 +37,20 @@ export function ContactForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // const result = await contactFormSubmit(values);
-    toast({
-      title: t('formSuccessTitle'),
-      description: t('formSuccessDescription'),
-    });
-    form.reset();
+    const result = await contactFormSubmit(values);
+    if (result.success) {
+      toast({
+        title: t('formSuccessTitle'),
+        description: t('formSuccessDescription'),
+      });
+      form.reset();
+    } else {
+        toast({
+            title: "Error",
+            description: result.error,
+            variant: "destructive"
+        })
+    }
   }
 
   return (

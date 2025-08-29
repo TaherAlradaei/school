@@ -1,18 +1,30 @@
+
 "use server";
 
 import { z } from "zod";
+import { firestore }from "@/lib/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 const contactFormSchema = z.object({
   name: z.string(),
   email: z.string().email(),
+  phone: z.string(),
+  projectType: z.string(),
   message: z.string(),
 });
 
 export async function contactFormSubmit(values: z.infer<typeof contactFormSchema>) {
-  // Here you would typically handle the form submission,
-  // e.g., send an email, save to a database, etc.
-  // For this example, we'll just simulate a successful submission.
-  console.log("Contact form submitted:", values);
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  return { success: true };
+  try {
+    const submissionsCollection = collection(firestore, "submissions");
+    await addDoc(submissionsCollection, {
+      ...values,
+      submittedAt: serverTimestamp(),
+    });
+    console.log("Contact form submitted and saved to Firestore:", values);
+    return { success: true };
+  } catch (error) {
+    console.error("Error saving to Firestore:", error);
+    return { success: false, error: "Failed to submit form." };
+  }
 }
+

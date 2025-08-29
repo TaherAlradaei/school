@@ -1,8 +1,9 @@
 
 "use client";
 
-import { Twitter, Linkedin, Facebook } from 'lucide-react';
+import { Twitter, Linkedin, Facebook, Shield } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
+import Link from 'next/link';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -32,20 +33,26 @@ export function Footer() {
                 <div>
                     <h4 className="font-semibold text-lg mb-4">{t('footerQuickLinks')}</h4>
                     <ul className="space-y-2 text-gray-300">
-                        <li><a href="#about" className="hover:text-white transition-colors">{t('navAbout')}</a></li>
-                        <li><a href="#services" className="hover:text-white transition-colors">{t('navServices')}</a></li>
-                        <li><a href="#projects" className="hover:text-white transition-colors">{t('navProjects')}</a></li>
-                        <li><a href="#contact" className="hover:text-white transition-colors">{t('navContact')}</a></li>
+                        <li><a href="/#about" className="hover:text-white transition-colors">{t('navAbout')}</a></li>
+                        <li><a href="/#services" className="hover:text-white transition-colors">{t('navServices')}</a></li>
+                        <li><a href="/#projects" className="hover:text-white transition-colors">{t('navProjects')}</a></li>
+                        <li><a href="/#contact" className="hover:text-white transition-colors">{t('navContact')}</a></li>
+                        <li>
+                            <Link href="/admin" className="hover:text-white transition-colors flex items-center gap-2">
+                                <Shield className="w-4 h-4" />
+                                Admin
+                            </Link>
+                        </li>
                     </ul>
                 </div>
                 
                 <div>
                     <h4 className="font-semibold text-lg mb-4">{t('footerServicesTitle')}</h4>
                     <ul className="space-y-2 text-gray-300">
-                        <li><a href="#services" className="hover:text-white transition-colors">{t('footerService1')}</a></li>
-                        <li><a href="#services" className="hover:text-white transition-colors">{t('footerService2')}</a></li>
-                        <li><a href="#services" className="hover:text-white transition-colors">{t('footerService3')}</a></li>
-                        <li><a href="#services" className="hover:text-white transition-colors">{t('footerService4')}</a></li>
+                        <li><a href="/#services" className="hover:text-white transition-colors">{t('footerService1')}</a></li>
+                        <li><a href="/#services" className="hover:text-white transition-colors">{t('footerService2')}</a></li>
+                        <li><a href="/#services" className="hover:text-white transition-colors">{t('footerService3')}</a></li>
+                        <li><a href="/#services" className="hover:text-white transition-colors">{t('footerService4')}</a></li>
                     </ul>
                 </div>
             </div>
