@@ -4,14 +4,5 @@
     "location": "nam5",
     "rules": "firestore rule ",
     "indexes": "firestore.indexes.json"
-  },
-  "hosting": {
-    "site": "constructai-jy4x1",
-    "public": "public",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ]
   }
 }
