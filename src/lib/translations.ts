@@ -111,7 +111,18 @@ const translations: Record<string, Record<string, string>> = {
         aiSuggestionsLoading: "جاري الحصول على الاقتراحات...",
         aiSuggestionsResultsTitle: "المشاريع المقترحة",
         aiSuggestionsAnalyzing: "جاري تحليل متطلباتك...",
-        aiSuggestionsPlaceholder: "ستظهر مشاريعك المقترحة هنا."
+        aiSuggestionsPlaceholder: "ستظهر مشاريعك المقترحة هنا.",
+        adminDashboardTitle: "لوحة التحكم",
+        quotationRequestsTitle: "طلبات عروض الأسعار",
+        loadingSubmissions: "جاري تحميل الطلبات...",
+        submissionsCaption: "قائمة بطلبات عروض الأسعار الأخيرة.",
+        submittedAtHeader: "وقت الإرسال",
+        nameHeader: "الاسم",
+        emailHeader: "البريد الإلكتروني",
+        phoneHeader: "رقم الهاتف",
+        projectTypeHeader: "نوع المشروع",
+        messageHeader: "الرسالة",
+        noSubmissions: "لا توجد طلبات حتى الآن."
     },
     en: {
         companyName: "Al-Radaei Contracting",
@@ -224,7 +235,18 @@ const translations: Record<string, Record<string, string>> = {
         aiSuggestionsLoading: "Getting Suggestions...",
         aiSuggestionsResultsTitle: "Suggested Projects",
         aiSuggestionsAnalyzing: "Analyzing your requirements...",
-        aiSuggestionsPlaceholder: "Your suggested projects will appear here."
+        aiSuggestionsPlaceholder: "Your suggested projects will appear here.",
+        adminDashboardTitle: "Admin Dashboard",
+        quotationRequestsTitle: "Quotation Requests",
+        loadingSubmissions: "Loading submissions...",
+        submissionsCaption: "A list of recent quotation requests.",
+        submittedAtHeader: "Submitted At",
+        nameHeader: "Name",
+        emailHeader: "Email",
+        phoneHeader: "Phone",
+        projectTypeHeader: "Project Type",
+        messageHeader: "Message",
+        noSubmissions: "No submissions yet."
     }
 };
 
