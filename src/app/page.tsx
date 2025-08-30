@@ -45,17 +45,17 @@ const services = [
 
 const projects = [
   {
-    image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBidWlsZGluZ3xlbnwwfHx8fDE3NTU5MTYyMjV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    image: '/images/project-educational.jpg',
     hint: 'educational building',
     key: 'project1',
   },
   {
-    image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb3J0cyUyMGZpZWxkfGVufDB8fHx8MTc1NTkxNjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+    image: '/images/project-sports.jpg',
     hint: 'sports field',
     key: 'project2',
   },
   {
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWxsYSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc1NTkxNjMyNnww&ixlib=rb-4.1.0&q=80&w=1080',
+    image: '/images/project-villa.jpg',
     hint: 'villa building',
     key: 'project3',
   },
@@ -69,7 +69,7 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative bg-cover bg-center min-h-[80vh] flex items-center justify-center text-white overflow-hidden" style={{backgroundImage: "linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.6)), url('https://images.unsplash.com/photo-1554462523-a5d5a6b0143a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb25zdHJ1Y3Rpb24lMjBzaXRlfGVufDB8fHx8MTc1NTkxMzQ5MXww&ixlib=rb-4.1.0&q=80&w=1080')"}} data-ai-hint="construction site">
+        <section className="relative bg-cover bg-center min-h-[80vh] flex items-center justify-center text-white overflow-hidden" style={{backgroundImage: "linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.6)), url('/images/hero-bg.jpg')"}} data-ai-hint="construction site">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-blue-800/60 to-blue-700/70"></div>
             <div className="z-10 text-center px-6 max-w-5xl animate-slide-up">
                 <h1 className="text-hero font-arabic mb-6 text-white drop-shadow-lg">
@@ -98,7 +98,7 @@ export default function Home() {
             <div className="container mx-auto px-6 md:flex items-center gap-16">
                 <div className="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
                     <div className="relative">
-                        <Image src="https://images.unsplash.com/photo-1639380366818-6053eb8f174c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWFsbCUyMGJ1aWxkaW5nJTIwdW5kZXIlMjBjb25zdHJ1Y3Rpb25zJTIwfGVufDB8fHx8MTc1NTkxMzU3Mnww&ixlib=rb-4.1.0&q=80&w=1080" alt={t('aboutTitle')} width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
+                        <Image src="/images/about-us.jpg" alt={t('aboutTitle')} width={800} height={600} className="rounded-2xl shadow-large hover-lift w-full h-96 object-cover" data-ai-hint="building construction"/>
                         <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-white p-6 rounded-2xl shadow-large">
                             <div className="text-3xl font-bold">13+</div>
                             <div className="text-sm">{t('yearsExperience')}</div>
@@ -315,3 +315,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
