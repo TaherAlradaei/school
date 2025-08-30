@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -20,6 +21,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,16 +33,16 @@ export default function LoginPage() {
         await setPersistence(auth, browserLocalPersistence)
         await signInWithEmailAndPassword(auth, email, password);
         toast({
-            title: "Login Successful",
-            description: "You are now logged in.",
+            title: t('loginSuccessTitle'),
+            description: t('loginSuccessDescription'),
         });
         router.push('/admin');
     } catch (error: any) {
         console.error('Login error:', error);
         setError(error.message);
         toast({
-            title: "Login Failed",
-            description: "Invalid email or password. Please try again.",
+            title: t('loginErrorTitle'),
+            description: t('loginErrorDescription'),
             variant: "destructive",
         });
     } finally {
@@ -54,13 +56,13 @@ export default function LoginPage() {
         <main className="flex-1 flex items-center justify-center container mx-auto px-6 py-12">
             <Card className="w-full max-w-md shadow-large">
                 <CardHeader>
-                    <CardTitle className="text-2xl font-bold text-primary-custom">Admin Login</CardTitle>
-                    <CardDescription>Enter your credentials to access the admin dashboard.</CardDescription>
+                    <CardTitle className="text-2xl font-bold text-primary-custom">{t('adminLoginTitle')}</CardTitle>
+                    <CardDescription>{t('adminLoginDescription')}</CardDescription>
                 </CardHeader>
                 <form onSubmit={handleLogin}>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="email">Email</Label>
+                            <Label htmlFor="email">{t('loginLabelEmail')}</Label>
                             <Input
                             id="email"
                             type="email"
@@ -71,7 +73,7 @@ export default function LoginPage() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">{t('loginLabelPassword')}</Label>
                             <Input 
                                 id="password" 
                                 type="password" 
@@ -84,7 +86,7 @@ export default function LoginPage() {
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" className="w-full btn-primary" disabled={loading}>
-                            {loading ? 'Logging in...' : 'Login'}
+                            {loading ? t('loginButtonLoading') : t('loginButton')}
                         </Button>
                     </CardFooter>
                 </form>

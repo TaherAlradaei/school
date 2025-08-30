@@ -122,7 +122,19 @@ const translations: Record<string, Record<string, string>> = {
         phoneHeader: "رقم الهاتف",
         projectTypeHeader: "نوع المشروع",
         messageHeader: "الرسالة",
-        noSubmissions: "لا توجد طلبات حتى الآن."
+        noSubmissions: "لا توجد طلبات حتى الآن.",
+        adminLoginTitle: "دخول المسؤول",
+        adminLoginDescription: "أدخل بياناتك للوصول إلى لوحة التحكم.",
+        loginLabelEmail: "البريد الإلكتروني",
+        loginLabelPassword: "كلمة المرور",
+        loginButton: "دخول",
+        loginButtonLoading: "جاري الدخول...",
+        loginSuccessTitle: "تم الدخول بنجاح",
+        loginSuccessDescription: "لقد سجلت دخولك الآن.",
+        loginErrorTitle: "فشل الدخول",
+        loginErrorDescription: "بريد إلكتروني أو كلمة مرور غير صالحة. الرجاء المحاولة مرة أخرى.",
+        signOutButton: "تسجيل الخروج",
+        adminLoginLink: "دخول المسؤول"
     },
     en: {
         companyName: "Al-Radaei Contracting",
@@ -246,7 +258,19 @@ const translations: Record<string, Record<string, string>> = {
         phoneHeader: "Phone",
         projectTypeHeader: "Project Type",
         messageHeader: "Message",
-        noSubmissions: "No submissions yet."
+        noSubmissions: "No submissions yet.",
+        adminLoginTitle: "Admin Login",
+        adminLoginDescription: "Enter your credentials to access the admin dashboard.",
+        loginLabelEmail: "Email",
+        loginLabelPassword: "Password",
+        loginButton: "Login",
+        loginButtonLoading: "Logging in...",
+        loginSuccessTitle: "Login Successful",
+        loginSuccessDescription: "You are now logged in.",
+        loginErrorTitle: "Login Failed",
+        loginErrorDescription: "Invalid email or password. Please try again.",
+        signOutButton: "Sign Out",
+        adminLoginLink: "Admin Login"
     }
 };
 

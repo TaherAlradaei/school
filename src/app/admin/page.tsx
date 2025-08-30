@@ -89,7 +89,7 @@ function AdminPage({ user }: { user: User }) {
             <h1 className="text-4xl font-bold text-primary-custom">{t('adminDashboardTitle')}</h1>
             <Button variant="outline" onClick={handleSignOut}>
                 <LogOut className="mr-2 h-4 w-4" />
-                Sign Out
+                {t('signOutButton')}
             </Button>
         </div>
         

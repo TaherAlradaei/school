@@ -40,7 +40,7 @@ export function Footer() {
                         <li>
                             <Link href="/login" className="hover:text-white transition-colors flex items-center gap-2">
                                 <Shield className="w-4 h-4" />
-                                Admin Login
+                                {t('adminLoginLink')}
                             </Link>
                         </li>
                     </ul>
@@ -70,5 +70,3 @@ export function Footer() {
     </footer>
   );
 }
-
-    
