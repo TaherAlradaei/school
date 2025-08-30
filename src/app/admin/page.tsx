@@ -10,7 +10,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/hooks/use-language';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal } from 'lucide-react';
+import { Terminal, LogOut } from 'lucide-react';
+import { withAuth } from '@/components/with-auth';
+import type { User } from 'firebase/auth';
+import { getAuth, signOut } from 'firebase/auth';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
+
 
 interface Submission {
   id: string;
@@ -25,11 +31,12 @@ interface Submission {
   } | null;
 }
 
-export default function AdminPage() {
+function AdminPage({ user }: { user: User }) {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { t } = useLanguage();
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -46,7 +53,7 @@ export default function AdminPage() {
         setError(null);
         }, (err) => {
             console.error("Error fetching submissions:", err);
-            setError("Failed to fetch submissions. Please ensure you have configured your Firestore security rules in the Firebase console. For now, you can set them to allow reads for testing: 'rules_version = \"2\"; service cloud.firestore { match /databases/{database}/documents { match /{document=**} { allow read, write: if true; } } }'");
+            setError("Failed to fetch submissions. Please ensure you have configured your Firestore security rules in the Firebase console. For now, you can set them to allow reads for testing: 'rules_version = \"2\"; service cloud.firestore { match /databases/{database}/documents { match /databases/{database}/documents/submissions/{submissionId} { allow read: if request.auth != null; } } }'");
             setLoading(false);
         });
 
@@ -58,6 +65,16 @@ export default function AdminPage() {
     }
   }, []);
 
+  const handleSignOut = async () => {
+    const auth = getAuth();
+    try {
+      await signOut(auth);
+      router.push('/login');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
+
   const formatTimestamp = (timestamp: Submission['submittedAt']) => {
     if (!timestamp) return 'N/A';
     const date = new Date(timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000);
@@ -68,7 +85,13 @@ export default function AdminPage() {
     <div className="flex min-h-screen flex-col bg-gray-50">
       <Header />
       <main className="flex-1 container mx-auto px-6 py-12">
-        <h1 className="text-4xl font-bold text-primary-custom mb-8">{t('adminDashboardTitle')}</h1>
+        <div className="flex justify-between items-center mb-8">
+            <h1 className="text-4xl font-bold text-primary-custom">{t('adminDashboardTitle')}</h1>
+            <Button variant="outline" onClick={handleSignOut}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign Out
+            </Button>
+        </div>
         
         {error && (
             <Alert variant="destructive" className="mb-8">
@@ -120,3 +143,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+export default withAuth(AdminPage);
