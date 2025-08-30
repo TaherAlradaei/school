@@ -33,7 +33,7 @@ export function Header() {
     <header className={`nav-enhanced sticky top-0 z-50 animate-fade-in ${isScrolled ? 'shadow-md' : ''}`}>
         <div className="container mx-auto px-6 py-5 flex items-center justify-between relative">
             <Link href="/" className="logo-and-name text-primary-custom hover:text-blue-700 transition-colors">
-              <Image src="https://i.ibb.co/1ZVwBf0/logo.png" alt="Al-Radaei Logo" width={100} height={40} />
+              <Image src="/logo.png" alt="Al-Radaei Logo" width={100} height={40} />
             </Link>
             
             <nav className="hidden md:flex items-center gap-x-8 text-secondary-custom font-medium">
@@ -59,11 +59,11 @@ export function Header() {
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="w-3/4">
-                    <SheetTitle className="font-arabic text-2xl font-bold p-6">{t('companyName')}</SheetTitle>
+                    <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                     <SheetDescription className="sr-only">Main navigation links for the site.</SheetDescription>
                     <div className="flex flex-col gap-6 p-6">
                       <Link href="/" className="logo-and-name text-primary-custom">
-                         <Image src="https://i.ibb.co/1ZVwBf0/logo.png" alt="Al-Radaei Logo" width={100} height={40} />
+                         <Image src="/logo.png" alt="Al-Radaei Logo" width={100} height={40} />
                         <span className="font-decorative text-2xl font-bold">{t('companyName')}</span>
                       </Link>
                       <nav className="flex flex-col gap-4 mt-8">
