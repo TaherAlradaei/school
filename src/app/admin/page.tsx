@@ -53,7 +53,7 @@ function AdminPage({ user }: { user: User }) {
         setError(null);
         }, (err) => {
             console.error("Error fetching submissions:", err);
-            setError("Failed to fetch submissions. Please ensure you have configured your Firestore security rules in the Firebase console. For now, you can set them to allow reads for testing: 'rules_version = \"2\"; service cloud.firestore { match /databases/{database}/documents { match /databases/{database}/documents/submissions/{submissionId} { allow read: if request.auth != null; } } }'");
+            setError("Failed to fetch submissions. Please ensure you have configured your Firestore security rules in the Firebase console. For now, you can set them to allow reads for testing: 'rules_version = \"2\"; service cloud.firestore { match /databases/{database}/documents { match /submissions/{submissionId} { allow read: if request.auth != null; } } }'");
             setLoading(false);
         });
 

@@ -2,7 +2,15 @@
   "firestore": {
     "database": "(default)",
     "location": "nam5",
-    "rules": "firestore rule ",
+    "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
   }
 }
