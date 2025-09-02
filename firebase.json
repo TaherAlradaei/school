@@ -6,15 +6,16 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
-    "site": "constructai-jy4x1",
-    "source": ".",
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "rewrites": [
       {
         "source": "**",
-        "apphosting": {
-          "backendId": "next-app",
-          "region": "us-central1"
-        }
+        "destination": "/index.html"
       }
     ]
   }
