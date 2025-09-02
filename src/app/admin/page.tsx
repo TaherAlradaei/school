@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { firestore } from '@/lib/firebase';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, onSnapshot, orderBy, query, Timestamp } from 'firebase/firestore';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCaption } from '@/components/ui/table';
@@ -25,10 +25,7 @@ interface Submission {
   phone: string;
   projectType: string;
   message: string;
-  submittedAt: {
-    seconds: number;
-    nanoseconds: number;
-  } | null;
+  submittedAt: Timestamp | null;
 }
 
 function AdminPage({ user }: { user: User }) {
@@ -83,8 +80,10 @@ function AdminPage({ user }: { user: User }) {
 
   const formatTimestamp = (timestamp: Submission['submittedAt']) => {
     if (!timestamp) return 'N/A';
-    const date = new Date(timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000);
-    return date.toLocaleString();
+    // The submittedAt field will be a Firestore Timestamp object when read from Firestore
+    // or a Date object if it was just created on the client.
+    // toDate() works for both.
+    return timestamp.toDate().toLocaleString();
   };
 
   return (

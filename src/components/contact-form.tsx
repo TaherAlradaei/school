@@ -10,8 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { contactFormSubmit } from "@/app/actions";
 import { useLanguage } from "@/hooks/use-language";
+import { firestore } from "@/lib/firebase";
+import { collection, addDoc } from "firebase/firestore";
 
 export function ContactForm() {
   const { t } = useLanguage();
@@ -37,17 +38,23 @@ export function ContactForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const result = await contactFormSubmit(values);
-    if (result.success) {
+    try {
+      const submissionsCollection = collection(firestore, "submissions");
+      await addDoc(submissionsCollection, {
+        ...values,
+        submittedAt: new Date(),
+      });
+      console.log("Contact form submitted and saved to Firestore:", values);
       toast({
         title: t('formSuccessTitle'),
         description: t('formSuccessDescription'),
       });
       form.reset();
-    } else {
+    } catch (error) {
+        console.error("Error saving to Firestore:", error);
         toast({
             title: "Error",
-            description: result.error,
+            description: "Failed to submit form.",
             variant: "destructive"
         })
     }
@@ -152,5 +159,3 @@ export function ContactForm() {
     </>
   );
 }
-
-    
