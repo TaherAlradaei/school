@@ -1,5 +1,5 @@
 
-import { initializeApp, getApps } from "firebase/app";
+import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -12,10 +12,7 @@ const firebaseConfig = {
   "messagingSenderId": "868720637633"
 };
 
-let app;
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-}
+const app: FirebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 const firestore = getFirestore(app);
 

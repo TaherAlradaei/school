@@ -39,11 +39,12 @@ function AdminPage({ user }: { user: User }) {
   const router = useRouter();
 
   useEffect(() => {
+    let unsubscribe: () => void;
     try {
         const submissionsCollection = collection(firestore, 'submissions');
         const q = query(submissionsCollection, orderBy('submittedAt', 'desc'));
 
-        const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        unsubscribe = onSnapshot(q, (querySnapshot) => {
         const subs = querySnapshot.docs.map((doc) => ({
             id: doc.id,
             ...doc.data(),
@@ -57,12 +58,17 @@ function AdminPage({ user }: { user: User }) {
             setLoading(false);
         });
 
-        return () => unsubscribe();
     } catch (e: any) {
         console.error("Error setting up Firestore listener:", e);
-        setError(e.message);
+        setError(`An unexpected error occurred: ${e.message}. Check the console for more details.`);
         setLoading(false);
     }
+
+    return () => {
+        if (unsubscribe) {
+            unsubscribe();
+        }
+    };
   }, []);
 
   const handleSignOut = async () => {
