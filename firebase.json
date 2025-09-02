@@ -7,11 +7,15 @@
   },
   "hosting": {
     "site": "constructai-jy4x1",
-    "public": "public",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
+    "source": ".",
+    "rewrites": [
+      {
+        "source": "**",
+        "apphosting": {
+          "backendId": "next-app",
+          "region": "us-central1"
+        }
+      }
     ]
   }
 }
