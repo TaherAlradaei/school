@@ -28,7 +28,7 @@ const translations: Record<string, Record<string, string>> = {
         aboutLink: "تعرف على المزيد حول خدماتنا",
         yearsExperience: "سنة خبرة",
         completedProjects: "مشروع مكتمل",
-        satisfiedClients: "عميل راضي",
+        satisfiedClients: "99% رضى العملاء",
         expertSpecialists: "خبير متخصص",
         whatWeOffer: "ما نقدمه",
         servicesTitle: "خدماتنا المتميزة",
@@ -53,7 +53,7 @@ const translations: Record<string, Record<string, string>> = {
         project1Category: "مشاريع تعليمية",
         project1Date: "مشاريع متعددة",
         project2Title: "بناء وتجهيز المنشآت والملاعب الرياضية",
-        project2Text: "نقدم حلولاً متكاملة لتجهيز المنشآت الرياضية، من الملاعب الاحترافية إلى الأكاديميات الرياضية. من أبرز أعمالنا <strong>ملعب كرة القدم في النادي الترفيهي، وملاعب تنس البادل، وملعب معسكر حرس المنشآت، وملاعب أكاديمية يلى شباب، وملعب وأكاديمية الميدان،</strong> وعشرات الملاعب الأخرى.",
+        project2Text: "نقدم حلولاً متكاملة لتجهيز المنشآت الرياضية، من الملاعب الاحترافية إلى الأكاديميات الرياضية. من أبرز أعمالنا <strong>ملعب كرة القدم في النادي الترفيهي، وملاعب تنس البادل، وملعب معسكر حرس المنشآt، وملاعب أكاديمية يلى شباب، وملعب وأكاديمية الميدان،</strong> وعشرات الملاعب الأخرى.",
         project2Category: "مشاريع رياضية",
         project2Date: "مشاريع متعددة",
         project3Title: "بناء الفلل والمباني السكنية",
@@ -164,7 +164,7 @@ const translations: Record<string, Record<string, string>> = {
         aboutLink: "Learn more about our services",
         yearsExperience: "Years of Experience",
         completedProjects: "Completed Projects",
-        satisfiedClients: "Satisfied Clients",
+        satisfiedClients: "99% Satisfied Clients",
         expertSpecialists: "Expert Specialists",
         whatWeOffer: "What We Offer",
         servicesTitle: "Our Distinguished Services",
@@ -275,3 +275,5 @@ const translations: Record<string, Record<string, string>> = {
 };
 
 export default translations;
+
+    

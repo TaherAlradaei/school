@@ -125,7 +125,7 @@ export default function Home() {
                             <div className="text-sm text-secondary-custom">{t('completedProjects')}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary-custom">150+</div>
+                            <div className="text-2xl font-bold text-primary-custom">99%</div>
                             <div className="text-sm text-secondary-custom">{t('satisfiedClients')}</div>
                         </div>
                         <div className="text-center">
@@ -226,7 +226,7 @@ export default function Home() {
                             <div className="text-lg opacity-90">{t('completedProjects')}</div>
                         </div>
                         <div className="animate-scale-in" style={{animationDelay: '0.2s'}}>
-                            <div className="text-4xl font-bold mb-2">150+</div>
+                            <div className="text-4xl font-bold mb-2">99%</div>
                             <div className="text-lg opacity-90">{t('satisfiedClients')}</div>
                         </div>
                         <div className="animate-scale-in" style={{animationDelay: '0.4s'}}>
@@ -315,5 +315,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
