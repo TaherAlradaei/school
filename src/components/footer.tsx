@@ -37,12 +37,6 @@ export function Footer() {
                         <li><a href="/#services" className="hover:text-white transition-colors">{t('navServices')}</a></li>
                         <li><a href="/#projects" className="hover:text-white transition-colors">{t('navProjects')}</a></li>
                         <li><a href="/#contact" className="hover:text-white transition-colors">{t('navContact')}</a></li>
-                        <li>
-                            <Link href="/login" className="hover:text-white transition-colors flex items-center gap-2">
-                                <Shield className="w-4 h-4" />
-                                {t('adminLoginLink')}
-                            </Link>
-                        </li>
                     </ul>
                 </div>
                 
