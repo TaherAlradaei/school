@@ -283,7 +283,7 @@ export default function Home() {
                         </div>
                         <div>
                             <div className="font-semibold text-primary-custom">{t('emailTitle')}</div>
-                            <span className="text-secondary-custom">{t('email')}</span>
+                            <span className="text-secondary-custom" dangerouslySetInnerHTML={{ __html: t('email')}}></span>
                         </div>
                     </div>
                 </div>
@@ -315,7 +315,5 @@ export default function Home() {
     </div>
   );
 }
-
-    
 
     

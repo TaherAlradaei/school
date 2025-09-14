@@ -68,9 +68,9 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "العنوان",
         address: "صنعاء، السبعين، حدة، خلف مصنع الصابون",
         phoneTitle: "أرقام الهاتف",
-        phone: "تلفون: <span class='ltr-text'>01-414157</span> | موبايل: <span class='ltr-text'>+967-773394454</span>",
+        phone: "تلفون: <a href='tel:01414157' class='ltr-text hover:underline'>01414157</a> | موبايل: <a href='tel:+967773394454' class='ltr-text hover:underline'>+967773394454</a>",
         emailTitle: "البريد الإلكتروني",
-        email: "saleh.alradaei@alradaei.com",
+        email: "<a href='mailto:saleh.alradaei@alradaei.com' class='hover:underline'>saleh.alradaei@alradaei.com</a>",
         workingHoursTitle: "ساعات العمل",
         weekdays: "السبت - الخميس",
         weekdayHours: "8:00 ص - 6:00 م",
@@ -134,7 +134,7 @@ const translations: Record<string, Record<string, string>> = {
         loginErrorTitle: "فشل الدخول",
         loginErrorDescription: "بريد إلكتروني أو كلمة مرور غير صالحة. الرجاء المحاولة مرة أخرى.",
         signOutButton: "تسجيل الخروج",
-        adminLoginLink: "دخول المسؤول"
+        adminLoginLink: "Admin Login"
     },
     en: {
         companyName: "Al-Radaei Contracting",
@@ -204,9 +204,9 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "Address",
         address: "Sana'a, Al-Sabeen, Hadda, Behind the Soap Factory",
         phoneTitle: "Phone Numbers",
-        phone: "Phone: <span class='ltr-text'>01-414157</span> | Mobile: <span class='ltr-text'>+967-773394454</span>",
+        phone: "Phone: <a href='tel:01414157' class='ltr-text hover:underline'>01414157</a> | Mobile: <a href='tel:+967773394454' class='ltr-text hover:underline'>+967773394454</a>",
         emailTitle: "Email Address",
-        email: "saleh.alradaei@alradaei.com",
+        email: "<a href='mailto:saleh.alradaei@alradaei.com' class='hover:underline'>saleh.alradaei@alradaei.com</a>",
         workingHoursTitle: "Working Hours",
         weekdays: "Saturday - Thursday",
         weekdayHours: "8:00 AM - 6:00 PM",
