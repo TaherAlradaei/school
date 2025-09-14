@@ -70,7 +70,7 @@ const translations: Record<string, Record<string, string>> = {
         phoneTitle: "أرقام الهاتف",
         phone: "تلفون: <span class='ltr-text'>01-414157</span> | موبايل: <span class='ltr-text'>+967-773394454</span>",
         emailTitle: "البريد الإلكتروني",
-        email: "taher.alradaei@gmail.com",
+        email: "saleh.alradaei@alradaei.com",
         workingHoursTitle: "ساعات العمل",
         weekdays: "السبت - الخميس",
         weekdayHours: "8:00 ص - 6:00 م",
@@ -206,7 +206,7 @@ const translations: Record<string, Record<string, string>> = {
         phoneTitle: "Phone Numbers",
         phone: "Phone: <span class='ltr-text'>01-414157</span> | Mobile: <span class='ltr-text'>+967-773394454</span>",
         emailTitle: "Email Address",
-        email: "taher.alradaei@gmail.com",
+        email: "saleh.alradaei@alradaei.com",
         workingHoursTitle: "Working Hours",
         weekdays: "Saturday - Thursday",
         weekdayHours: "8:00 AM - 6:00 PM",
@@ -275,5 +275,7 @@ const translations: Record<string, Record<string, string>> = {
 };
 
 export default translations;
+
+    
 
     
