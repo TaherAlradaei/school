@@ -17,7 +17,7 @@ export default function RootLayout({
     <LanguageProvider onLanguageChange={setDirection}>
       <html lang="ar" dir={direction} className="!scroll-smooth">
         <head>
-          <title>الرداعي للمقاولات والخدمات الهندسية</title>
+          <title>الرداعي للمقاولات والخدمات الهندسية | Al-Radaei Contracting</title>
           <meta name="description" content="شركة رائدة في مجال المقاولات والخدمات الهندسية في اليمن، نقدم حلولاً متكاملة ومبتكرة لجميع أنواع المشاريع الإنشائية بأعلى معايير الجودة والأمان." />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -32,5 +32,3 @@ export default function RootLayout({
     </LanguageProvider>
   );
 }
-
-    
