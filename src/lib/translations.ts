@@ -11,6 +11,7 @@ const translations: Record<string, Record<string, string>> = {
         footerService3: "التصميم الهندسي",
         footerService4: "إدارة المشاريع",
         footerCopyright: "© 2024 الرداعي للمقاولات والخدمات الهندسية. جميع الحقوق محفوظة.",
+        footerCredit: "تصميم وتطوير <a href='https://ahdaldigital.com/' target='_blank' rel='noopener noreferrer' class='hover:underline'>عهد الديجيتال</a>",
         footerPrivacy: "سياسة الخصوصية",
         footerTerms: "شروط الاستخدام",
         navAbout: "عن الشركة",
@@ -68,7 +69,7 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "العنوان",
         address: "صنعاء، السبعين، حدة، خلف مصنع الصابون",
         phoneTitle: "أرقام الهاتف",
-        phone: "تلفون: <a href='tel:01414157' class='ltr-text hover:underline'>01414157</a> | موبايل: <a href='tel:+967773394454' class='ltr-text hover:underline'>+967773394454</a>",
+        phone: "<div class='ltr-text'>تلفون: <a href='tel:01414157' class='hover:underline'>01414157</a> | موبايل: <a href='tel:+967773394454' class='hover:underline'>+967773394454</a></div>",
         emailTitle: "البريد الإلكتروني",
         email: "<a href='mailto:saleh.alradaei@alradaei.com' class='hover:underline'>saleh.alradaei@alradaei.com</a>",
         workingHoursTitle: "ساعات العمل",
@@ -147,6 +148,7 @@ const translations: Record<string, Record<string, string>> = {
         footerService3: "Engineering Design",
         footerService4: "Project Management",
         footerCopyright: "© 2024 Al-Radaei Co. For Contracting & Eng. Services. All rights reserved.",
+        footerCredit: "Designed & Developed by <a href='https://ahdaldigital.com/' target='_blank' rel='noopener noreferrer' class='hover:underline'>Ahd AL-Digital</a>",
         footerPrivacy: "Privacy Policy",
         footerTerms: "Terms of Use",
         navAbout: "About Us",
@@ -204,7 +206,7 @@ const translations: Record<string, Record<string, string>> = {
         addressTitle: "Address",
         address: "Sana'a, Al-Sabeen, Hadda, Behind the Soap Factory",
         phoneTitle: "Phone Numbers",
-        phone: "Phone: <a href='tel:01414157' class='ltr-text hover:underline'>01414157</a> | Mobile: <a href='tel:+967773394454' class='ltr-text hover:underline'>+967773394454</a>",
+        phone: "<div class='ltr-text'>Phone: <a href='tel:01414157' class='hover:underline'>01414157</a> | Mobile: <a href='tel:+967773394454' class='hover:underline'>+967773394454</a></div>",
         emailTitle: "Email Address",
         email: "<a href='mailto:saleh.alradaei@alradaei.com' class='hover:underline'>saleh.alradaei@alradaei.com</a>",
         workingHoursTitle: "Working Hours",
@@ -276,4 +278,5 @@ const translations: Record<string, Record<string, string>> = {
 
 export default translations;
 
+    
     

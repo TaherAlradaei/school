@@ -9,7 +9,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-gray-900 text-white py-16">
+    <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div className="md:col-span-2">
@@ -51,11 +51,14 @@ export function Footer() {
                 </div>
             </div>
             
-            <div className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p className="text-gray-400 text-sm mb-4 md:mb-0">
-                    {t('footerCopyright')}
-                </p>
-                <div className="flex space-x-6 text-sm text-gray-400">
+            <div className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div className="text-gray-400 text-sm space-y-2">
+                    <p>
+                        {t('footerCopyright')}
+                    </p>
+                     <p dangerouslySetInnerHTML={{ __html: t('footerCredit') }} />
+                </div>
+                <div className="flex space-x-6 text-sm text-gray-400 mt-4 md:mt-0">
                     <a href="#" className="hover:text-white transition-colors">{t('footerPrivacy')}</a>
                     <a href="#" className="hover:text-white transition-colors">{t('footerTerms')}</a>
                 </div>
@@ -64,3 +67,5 @@ export function Footer() {
     </footer>
   );
 }
+
+    
